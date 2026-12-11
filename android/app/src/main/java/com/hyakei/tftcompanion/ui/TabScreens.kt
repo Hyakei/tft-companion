@@ -284,7 +284,7 @@ fun AugmentsTab(
                 ) {
                     Text(
                         text = rarity,
-                        color = if (active) Color.Black else rarityColor[rarity],
+                        color = if (active) Color.Black else rarityColor[rarity] ?: TftColors.Gold,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
                     )

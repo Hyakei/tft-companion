@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyakei.tftcompanion.data.model.Comp
 import com.hyakei.tftcompanion.data.model.Item
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 import com.hyakei.tftcompanion.ui.components.CardTitle
 import com.hyakei.tftcompanion.ui.components.DetailCard
 import com.hyakei.tftcompanion.ui.components.HexBoard
@@ -434,7 +434,7 @@ private fun GeneralTipsCard(comp: Comp) {
 @Composable
 private fun UnitsStripCard(
     title: String,
-    units: List<Unit>,
+    units: List<CompUnit>,
     itemsById: Map<String, Item>,
     showItems: Boolean
 ) {

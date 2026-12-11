@@ -34,7 +34,7 @@ data class Item(
 )
 
 @Serializable
-data class Unit(
+data class CompUnit(
     @SerialName("champion_id") val championId: String,
     val name: String,
     /** Shop cost 1..5; 0 and 6..7 are special/unlock units in current sets. */
@@ -65,9 +65,9 @@ data class Comp(
     val name: String,
     val tier: Tier,
     val playstyle: String,
-    val units: List<Unit>,
-    @SerialName("early_units") val earlyUnits: List<Unit> = emptyList(),
-    @SerialName("flex_units") val flexUnits: List<Unit> = emptyList(),
+    val units: List<CompUnit>,
+    @SerialName("early_units") val earlyUnits: List<CompUnit> = emptyList(),
+    @SerialName("flex_units") val flexUnits: List<CompUnit> = emptyList(),
     val traits: List<TraitRef> = emptyList(),
     @SerialName("carousel_priority") val carouselPriority: List<ItemRef> = emptyList(),
     @SerialName("augment_priority") val augmentPriority: List<String> = emptyList(),

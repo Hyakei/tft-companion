@@ -3,7 +3,7 @@ package com.hyakei.tftcompanion.ui
 import com.hyakei.tftcompanion.data.model.Comp
 import com.hyakei.tftcompanion.data.model.Item
 import com.hyakei.tftcompanion.data.model.Tier
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 
 /**
  * UI-layer mock/derived data for tabs the pipeline does not export yet
@@ -55,7 +55,7 @@ fun itemTiers(comps: List<Comp>, items: List<Item>): Map<Tier, List<Item>> {
         .toMap()
 }
 
-data class BisEntry(val unit: Unit, val compName: String)
+data class BisEntry(val unit: CompUnit, val compName: String)
 
 /**
  * Real BiS sets, deduplicated per champion_id: when a champion appears in

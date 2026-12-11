@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.hyakei.tftcompanion.data.model.Comp
 import com.hyakei.tftcompanion.data.model.Tier
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 
 enum class AcademyTab { Comps, Items, Augments, Bis }
 
@@ -39,7 +39,7 @@ class TierListState {
 }
 
 /** Main carry: most items, then highest cost, then highest star. */
-fun Comp.carry(): Unit =
+fun Comp.carry(): CompUnit =
     units.maxWith(compareBy({ it.items.size }, { it.cost }, { it.star }))
 
 /** Comps grouped by tier, preserving dataset order inside each tier. */

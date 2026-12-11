@@ -7,7 +7,7 @@ import com.hyakei.tftcompanion.data.model.Manifest
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
-import io.ktor.client.statement.bodyAsBytes
+import io.ktor.client.statement.readBytes
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import java.security.MessageDigest
@@ -81,7 +81,7 @@ class SyncManager(
     private suspend fun downloadVerified(url: String, expectedSha256: String): ByteArray {
         val response = client.get(url)
         check(response.status.isSuccess()) { "$url HTTP ${response.status.value}" }
-        val bytes = response.bodyAsBytes()
+        val bytes = response.readBytes()
         val actual = MessageDigest.getInstance("SHA-256")
             .digest(bytes)
             .joinToString("") { "%02x".format(it) }

@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyakei.tftcompanion.data.model.Item
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 import com.hyakei.tftcompanion.ui.theme.TftColors
 import kotlin.math.PI
 import kotlin.math.cos
@@ -41,7 +41,7 @@ const val BOARD_COLS = 7
  */
 @Composable
 fun HexBoard(
-    units: List<Unit>,
+    units: List<CompUnit>,
     itemsById: Map<String, Item>,
     showNames: Boolean,
     onShowNamesChange: (Boolean) -> Unit,

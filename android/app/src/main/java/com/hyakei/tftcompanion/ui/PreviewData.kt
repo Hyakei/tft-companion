@@ -8,7 +8,7 @@ import com.hyakei.tftcompanion.data.model.Item
 import com.hyakei.tftcompanion.data.model.ItemRef
 import com.hyakei.tftcompanion.data.model.Tier
 import com.hyakei.tftcompanion.data.model.TraitRef
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 import com.hyakei.tftcompanion.ui.theme.TftCompanionTheme
 
 private val previewItems = listOf(
@@ -23,8 +23,8 @@ private val previewComp = Comp(
     tier = Tier.A,
     playstyle = "Fast 8",
     units = listOf(
-        Unit("garen", "Garen", cost = 4, star = 2, image = "units/DA_Garen19.webp", cellIndex = 4),
-        Unit(
+        CompUnit("garen", "Garen", cost = 4, star = 2, image = "units/DA_Garen19.webp", cellIndex = 4),
+        CompUnit(
             "ahri", "Ahri", cost = 4, star = 3, image = "units/DA_Ahri19.webp",
             items = listOf(
                 ItemRef("DA_SpearOfShojin"),
@@ -33,7 +33,7 @@ private val previewComp = Comp(
             ),
             cellIndex = 27
         ),
-        Unit("alune", "Alune", cost = 4, star = 2, image = "units/DA_Alune19.webp", cellIndex = 25)
+        CompUnit("alune", "Alune", cost = 4, star = 2, image = "units/DA_Alune19.webp", cellIndex = 25)
     ),
     traits = listOf(TraitRef("K/DA", 2), TraitRef("Prodigy", 2)),
     carouselPriority = listOf(ItemRef("DA_JeweledGauntlet"), ItemRef("DA_SpearOfShojin")),

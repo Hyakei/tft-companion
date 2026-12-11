@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.hyakei.tftcompanion.data.model.Item
-import com.hyakei.tftcompanion.data.model.Unit
+import com.hyakei.tftcompanion.data.model.CompUnit
 import com.hyakei.tftcompanion.ui.theme.TftColors
 import kotlin.math.PI
 import kotlin.math.cos
@@ -78,7 +78,7 @@ fun hexWidth(height: Dp): Dp = height * (sqrt(3f) / 2f)
  */
 @Composable
 fun HexPortrait(
-    unit: Unit,
+    unit: CompUnit,
     itemsById: Map<String, Item>,
     modifier: Modifier = Modifier,
     height: Dp = 96.dp,
