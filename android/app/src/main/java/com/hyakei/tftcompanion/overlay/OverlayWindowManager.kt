@@ -7,6 +7,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -80,7 +81,7 @@ class OverlayWindowManager(
         return Bounds(0, 0, metrics.widthPixels, metrics.heightPixels)
     }
 
-    fun showMain(content: @ComposableContent) {
+    fun showMain(content: @Composable () -> Unit) {
         if (mainView == null) {
             val owner = OverlayLifecycleOwner().also { it.onCreate() }
             mainOwner = owner
@@ -99,7 +100,7 @@ class OverlayWindowManager(
         holder.minimized = false
     }
 
-    fun showBubble(content: @ComposableContent) {
+    fun showBubble(content: @Composable () -> Unit) {
         if (bubbleView == null) {
             val owner = OverlayLifecycleOwner().also { it.onCreate() }
             bubbleOwner = owner
@@ -243,5 +244,3 @@ class OverlayWindowManager(
     }
 }
 
-/** Compose content lambda typealias to keep the manager UI-agnostic. */
-typealias ComposableContent = @androidx.compose.runtime.Composable () -> Unit
